@@ -1,0 +1,4 @@
+<launch>
+    <rosparam command="load" file="$(find ga_slam)/config/omni.yaml"/>
+    <node name="ga_slam_omni" pkg="ga_slam" type="ga_slam" output="screen"/>
+</launch>

@@ -1,0 +1,4 @@
+<launch>
+    <rosparam command="load" file="$(find ga_slam)/config/uav.yaml"/>
+    <node name="ga_slam_uav" pkg="ga_slam" type="ga_slam" output="screen"/>
+</launch>

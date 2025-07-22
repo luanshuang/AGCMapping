@@ -1,0 +1,68 @@
+UavSceneCfg:
+  sub_lidar_topic: "/cloud"
+  sub_odom_topic: "/odom"
+  pub_scene_topic: "/cloud_scene_uav"
+  pub_odom_topic: "/odom_after_loop_uav"
+  queue_length: 120
+  geneous: 0
+  radius: 35.0
+  init_z: 16.5
+  DownSampleSize: 0.3
+  blind: 5.0
+  ground_remove: true
+  groud_remove_th: 4
+  groud_remove_resolution: 0.2
+  sample_dis: 10.0
+  Scene_circle: true
+  data_save_en: true
+  data_save_dir: "/home/ls/laji/"
+
+OmniSceneCfg:
+  sub_lidar_topic: "/cloud_registered_omni"
+  sub_odom_topic: "/Odometry_omni"
+  pub_scene_topic: "/cloud_scene_omni"
+  pub_odom_topic: "/odom_after_loop_omni"
+  queue_length: 120
+  geneous: 1
+  radius: 35.0
+  init_z: 0.0
+  DownSampleSize: 0.3
+  blind: 5.0
+  ground_remove: true
+  groud_remove_th: 2
+  groud_remove_resolution: 0.2
+  sample_dis: 10.0
+  Scene_circle: true
+  data_save_en: true
+  data_save_dir: "/home/ls/laji/"
+
+MatchCfg:
+  sub_corrs_topic: "/corrs"
+  sub_trans_topic: "/ransac_results"
+  sub_uav_spc_topic: "/sparse_pc_uav"
+  sub_omni_spc_topic: "/sparse_pc_omni"
+  pub_global_T_topic: "/global_transformation"
+  singleloop_th_ratio: 0.3
+  single_loop_first_score_th: 0.3
+  single_loop_second_score_th: 0.4
+  cross_loop_first_score_th: 0.2
+  cross_loop_second_score_th: 0.3
+  score_voxel_size: 1.0
+  pf_resolution: 0.5
+  check_cross_esp: 10.0
+  check_cross_begin_num: 5
+  MergeMap_save_dir: ""
+
+OptimizerCfg:
+  priorNoiseScore: 1e-12
+  loopNoiseScore: 1e-6
+  odomNoiseScore: 1e-5
+  relinearizeThreshold: 0.01
+  mEstimatorCauchy: 10.0
+  relinearizeSkip: 1
+  pose_save_dir: "/home/ls/GA-SLAM/poses/"
+
+Log:
+  log_en: false
+  log_save_dir: "/home/ls/GA-SLAM/log/"
+

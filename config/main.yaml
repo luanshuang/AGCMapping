@@ -1,0 +1,71 @@
+UavSceneCfg:
+  sub_lidar_topic: "/cloud_registered"
+  sub_odom_topic: "/aft_mapped_to_init"
+  pub_scene_topic: "/cloud_scene_uav"
+  pub_odom_topic: "/odom_after_loop_uav"
+  queue_length: 120
+  geneous: 0
+  radius: 30.0
+  init_z: 16.5
+  DownSampleSize_xy: 0.3
+  DownSampleSize_z: 0.3
+  blind: 0.0
+  ground_remove: false
+  groud_remove_th: 3
+  groud_remove_resolution: 0.2
+  sample_dis: 5.0
+  Scene_circle: true
+  data_save_en: true
+  data_save_dir: "/home/ls/DATASET/graco/a03/"
+
+OmniSceneCfg:
+  sub_lidar_topic: "/cloud_registered_omni"
+  sub_odom_topic: "/Odometry_omni"
+  pub_scene_topic: "/cloud_scene_omni"
+  pub_odom_topic: "/odom_after_loop_omni"
+  queue_length: 120
+  geneous: 1
+  radius: 35.0
+  init_z: 0.0
+  DownSampleSize_xy: 0.3
+  DownSampleSize_z: 0.3
+  blind: 5.0
+  ground_remove: true
+  groud_remove_th: 3
+  groud_remove_resolution: 0.2
+  sample_dis: 5.0
+  Scene_circle: true
+  data_save_en: true
+  data_save_dir: "/home/ls/DATASET/data-zonghelou/omni-c35-s5/"
+
+MatchCfg:
+  sub_corrs_topic: "/corrs_matrix"
+  sub_trans_topic: "/ransac_results"
+  sub_uav_spc_topic: "/sparse_pc_uav"
+  sub_omni_spc_topic: "/sparse_pc_omni"
+  pub_global_T_topic: "/global_transformation"
+  singleloop_th_ratio: 0.3
+  single_loop_first_score_th: 0.3
+  single_loop_second_score_th: 0.35
+  cross_loop_first_score_th: 0.2
+  cross_loop_second_score_th: 0.25
+  score_voxel_size: 1.0
+  pf_resolution: 0.5
+  check_angel_esp: 10.0
+  check_t_esp: 30.0
+  check_cross_begin_num: 5
+  MergeMap_save_dir: "/home/ls/GA-SLAM_copy/pcd/"
+
+OptimizerCfg:
+  PriorNoiseScore: -10
+  LoopNoiseScore: -4
+  OdomNoiseScore: -5
+  Huber_delta: 10.0
+  relinearizeSkip: 1
+  relinearizeThreshold: 0.01
+  pose_save_dir: "/home/ls/GA-SLAM_copy/poses/"
+
+Log:
+  log_en: true
+  log_save_dir: "/home/ls/GA-SLAM_copy/log/"
+  loop_trans_path: "/home/ls/GA-SLAM_copy/loop_trans_zonghelou-s5.txt"
