@@ -3,8 +3,8 @@
 1. Install [cuda-10.2](https://developer.nvidia.com/cuda-10.2-download-archive). 
 2. Create the anaconda environment.
 ```sh
-conda create -n gapr python=3.8
-conda activate gapr
+conda create -n AGCMapping python=3.8
+conda activate AGCMapping
 ```
 3. [PyTorch](https://pytorch.org/).
 ```sh
